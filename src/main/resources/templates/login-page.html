@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Страница логина</title>
+</head>
+
+<style>
+
+
+    /* Фиксируем видео на весь экран */
+        #background-video {
+        position: fixed;
+
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 1920px;
+        min-height: 1080px;
+        size: cover;
+
+        }
+    }
+    .video-content {
+    position: relative;
+       z-index: 1; /* Контент будет над видео */
+       color: #FFF; /* Цвет текста */
+       text-align: center;
+       padding-top: 20px; /* Отступ сверху для удобства просмотра */
+    }
+
+
+
+
+    .glass-btn {
+  /* Основные стили */
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(40, 40, 45, 0.7); /* Полупрозрачный тёмный фон */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  /* Стеклянный эффект */
+  backdrop-filter: blur(10px); /* Размытие под кнопкой */
+  -webkit-backdrop-filter: blur(10px); /* Для Safari */
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1), /* Тень для объёма */
+    inset 0 1px 1px rgba(255, 255, 255, 0.1), /* Внутреннее свечение */
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5); /* Внутренняя тень */
+
+  /* 3D и анимация */
+  transform: translateY(0);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Лёгкий ховер-эффект */
+.glass-btn:hover {
+  background: rgba(50, 50, 55, 0.8);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Эффект нажатия */
+.glass-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.05),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Дополнительно: свечение при фокусе (опционально) */
+.glass-btn:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(100, 100, 255, 0.3),
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.glass-form {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(30, 30, 35, 0.3);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.glass-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.glass-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.glass-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+    .glass-input {
+  /* Основные стили */
+  padding: 12px 16px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(40, 40, 45, 0.7); /* Полупрозрачный фон */
+  border: none;
+  border-radius: 10px;
+  outline: none;
+
+  /* Стеклянный эффект */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); /* Для Safari */
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+
+  /* Анимация */
+  transition: all 0.3s ease;
+}
+
+/* Ховер-эффект (лёгкое выделение) */
+.glass-input:hover {
+  background: rgba(50, 50, 55, 0.8);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Фокус (активное состояние) */
+.glass-input:focus {
+  animation: pulse 1.5s infinite paused;;
+  background: rgba(60, 60, 65, 0.9);
+  box-shadow:
+    0 0 0 2px rgba(100, 100, 255, 0.3), /* Лёгкая обводка */
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+}
+.glass-input:focus:active {
+  animation-play-state: running;
+}
+
+/* Плейсхолдер (полупрозрачный) */
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+}
+    @keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(100, 100, 255, 0.3); }
+  70% { box-shadow: 0 0 0 6px rgba(100, 100, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(100, 100, 255, 0); }
+}
+
+.glass-input-wrapper:focus-within ~ .glass-btn {
+  background: rgba(60, 60, 70, 0.9);
+  box-shadow: 0 0 0 2px rgba(100, 100, 255, 0.2);
+}
+</style>
+<body>
+
+
+    <video autoplay muted loop id="background-video">
+        <source src="https://www.desktophut.com/files/CyDvAhxOi9obVm4_Girl%20on%20Bike%20Live%20Wallpaper.mp4"
+                type="video/mp4">
+    </video>
+
+    <div class="video-content">
+        <form th:action="@{/login}" method="post" class="glass-form">
+            <input type="hidden"
+                   name="${_csrf.parameterName}"
+                   value="${_csrf.token}"/>
+            <div class="glass-group">
+                <div class="glass-input-wrapper">
+                    <p style="color: #FFF;"> Введите имя:</p><input type="text" name="username" class="glass-input"><br>
+                    <p style="color: #FFF;">Введите пароль:</p><input type="password" name="password" class="glass-input"><br>
+                    <button type="submit" class="glass-btn">войти</button>
+                </div>
+            </div>
+        </form>
+
+
+</div>
+</body>
+</html>

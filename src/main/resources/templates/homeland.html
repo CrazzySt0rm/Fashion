@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница сайта</title>
+</head>
+
+<style>
+    body {
+    background: url(https://www.ultraimagehub.com/wallpapers/tr:flp-false,gx-0.2,gy-0.8,q-75,rh-3264,rw-5824,th-1080,tw-1920/1280768591704096818.jpeg);
+    background-position: center-center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    color: #FFF;
+    }
+
+    .audio-player  {
+    margin-top: 20px;
+    display: flex;
+    justify-content: right;
+    padding 10px;
+    color: #FFF;
+    }
+    .c1 {
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    }
+
+    .c2 {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    }
+
+    .c3 {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    }
+
+    .panel {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+
+    gap: 20px; /* Расстояние между кнопками (можно менять значение) */
+    }
+
+    /* Основной класс кнопки */
+.circle-btn {
+    display: inline-block;
+    position: relative;
+    width: 40px; /* Диаметр */
+    height: 40px;
+    line-height: 40px; /* Центровка содержимого вертикально */
+    text-align: center; /* Центрирование текста горизонтально */
+    border-radius: 50%;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+                0 5px 10px rgba(0, 0, 0, 0.2),
+                0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Наведение мышью добавляет дополнительное свечение и изменение формы */
+.circle-btn:hover .tooltip-text,
+ .tooltip-text:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+               0 10px 20px rgba(0, 0, 0, 0.3),
+               0 0 10px rgba(255, 255, 255, 0.7);
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1); /* Расширение подсказки */
+
+}
+
+/* Фокусировка вызывает лёгкую пульсацию */
+.circle-btn:focus {
+    animation: circle_pulse 1s infinite;
+}
+
+/* Пульсация */
+@keyframes circle_pulse {
+    0%, 100% {box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+              0 5px 10px rgba(0, 0, 0, 0.2),
+              0 0 5px rgba(255, 255, 255, 0.5);}
+    50% {box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+          0 10px 20px rgba(0, 0, 0, 0.3),
+          0 0 10px rgba(255, 255, 255, 0.7);}
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 5px;
+  border-radius: 6px;
+  width: max-content; /* Динамическая ширина подсказки */
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out; /* Более плавный переход */
+  transform: translateX(-50%) scaleY(0); /* Исходное сжатие подсказки */
+  transform-origin: bottom; /* Начинаем трансформироваться снизу */
+  pointer-events: none; /* Пользователь не сможет взаимодействовать с подсказкой */
+  position: absolute; /* Абсолютное позиционирование */
+  top: calc(100% + 5px); /* Отступ ниже кнопки */
+  left: 50%;
+  z-index: 1; /* Над остальными элементами */
+}
+
+
+
+    .glass-btn {
+  /* Основные стили */
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(40, 40, 45, 0.7); /* Полупрозрачный тёмный фон */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  /* Стеклянный эффект */
+  backdrop-filter: blur(10px); /* Размытие под кнопкой */
+  -webkit-backdrop-filter: blur(10px); /* Для Safari */
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1), /* Тень для объёма */
+    inset 0 1px 1px rgba(255, 255, 255, 0.1), /* Внутреннее свечение */
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5); /* Внутренняя тень */
+
+  /* 3D и анимация */
+  transform: translateY(0);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Лёгкий ховер-эффект */
+.glass-btn:hover {
+  background: rgba(50, 50, 55, 0.8);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Эффект нажатия */
+.glass-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.05),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Дополнительно: свечение при фокусе (опционально) */
+.glass-btn:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(100, 100, 255, 0.3),
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.glass-form {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(30, 30, 35, 0.3);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.glass-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.glass-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.glass-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+    .glass-input {
+  /* Основные стили */
+  padding: 12px 16px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(40, 40, 45, 0.7); /* Полупрозрачный фон */
+  border: none;
+  border-radius: 10px;
+  outline: none;
+
+  /* Стеклянный эффект */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); /* Для Safari */
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+
+  /* Анимация */
+  transition: all 0.3s ease;
+}
+
+/* Ховер-эффект (лёгкое выделение) */
+.glass-input:hover {
+  background: rgba(50, 50, 55, 0.8);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Фокус (активное состояние) */
+.glass-input:focus {
+  animation: pulse 1.5s infinite paused;;
+  background: rgba(60, 60, 65, 0.9);
+  box-shadow:
+    0 0 0 2px rgba(100, 100, 255, 0.3), /* Лёгкая обводка */
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+}
+.glass-input:focus:active {
+  animation-play-state: running;
+}
+
+/* Плейсхолдер (полупрозрачный) */
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+}
+    @keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(100, 100, 255, 0.3); }
+  70% { box-shadow: 0 0 0 6px rgba(100, 100, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(100, 100, 255, 0); }
+}
+
+.glass-input-wrapper:focus-within ~ .glass-btn {
+  background: rgba(60, 60, 70, 0.9);
+  box-shadow: 0 0 0 2px rgba(100, 100, 255, 0.2);
+}
+</style>
+<body>
+
+<div class="panel">
+    <form action="https://wotpack.ru">
+
+        <button type="submit" class="circle-btn">1
+            <span class="tooltip-text">про игры</span>
+        </button>
+    </form>
+
+    <form action="https://hh.ru">
+
+        <button type="submit" class="circle-btn">2
+            <span class="tooltip-text">о работе</span>
+        </button>
+    </form>
+
+    <form action="https://site.yummyani.me">
+
+        <button type="submit" class="circle-btn">3
+            <span class="tooltip-text">аниме</span>
+        </button>
+    </form>
+</div>
+
+<div class="audio-player">
+    <figure>
+        <figcaption style="font-size: 16px; font-family: 'Arial';">Listen the music:</figcaption>
+        <br><br>
+
+        <audio id="my-audio" controls loop class="glass-group"
+               src="https://song.muzvibe.org/download/3336373437313531368c3731353331313137370300/48ecc8b3a7c1746e95fe46f760f9191a/Вирус%20-%20Девочка.mp3?x=1"
+               type="audio/mpeg"></audio>
+        <br><br>
+        <a style="color: #FFF; text-decoration: none; font-size: 16px; font-family: 'Arial';"
+           href="https://rus.hitmotop.com/get/music/20170903/Inna_-_Amazing_48061817.mp3"> Download audio </a>
+    </figure>
+
+</div>
+<script>
+    var audio = document.getElementById("my-audio");
+  		audio.volume = 0.2;
+</script>
+
+<div class="glass-form">
+    <div class="glass-group">
+        <div class="glass-input-wrapper">
+
+            <div class="c1">
+                <p style="font-size: 24px; font-family: 'Helvetica';"> Пожалуйста введите ссылку, которую хотите сохранить </p>
+            </div>
+
+            <div class="c2">
+                <form th:action="@{/fashion/create}" method="post" class="glass-form">
+                    <input type="hidden" name="_csrf" th:value="${_csrf.token}"/>
+                    <label>
+                        <input type="text" name="url" placeholder="ссылка" class="glass-input"><br><br>
+                    </label>
+                    <button type="submit" class="glass-btn">отправить</button>
+                </form>
+            </div>
+
+            <div class="c2">
+                <p style="font-size: 24px; font-family: 'Arial';"> Пожалуйста введите ссылку, которую хотите посмотреть </p>
+            </div>
+
+            <div class="c3">
+                <form th:action="@{/fashion/search}" method="get" class="glass-form">
+
+                    <label for="search-url">
+                        <input type="text" id="search-url" name="url" class="glass-input"
+                               placeholder="https://example.com"><br><br>
+                    </label>
+                    <button type="submit" class="glass-btn">показать</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="c4">
+
+</div>
+
+</body>
+</html>
